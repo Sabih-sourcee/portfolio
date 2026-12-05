@@ -8,7 +8,7 @@ export function NotesSection() {
 				{notes.map((note) => (
 					<div
 						key={note.id}
-						className='flex items-start justify-between gap-4 relative text-justify w-full'>
+						className='pointer-row flex items-start justify-between gap-4 relative text-justify w-full'>
 						<p className='font-semibold relative min-w-0 text-olive-800 dark:text-olive-100 text-sm'>
 							{note.text}
 						</p>

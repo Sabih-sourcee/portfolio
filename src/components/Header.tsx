@@ -1,6 +1,9 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { ThemeToggle } from "./ThemeToggle";
+
+const portraitDepth = { "--p-depth": 6 } as CSSProperties;
 
 interface HeaderProps {
 	activePage?: "home" | "work" | "notes" | "blog" | "contact";
@@ -32,7 +35,8 @@ export function Header({ activePage, nameIsH1 = false }: HeaderProps = {}) {
 				aria-label='Go to home'>
 				<img
 					alt='Portrait of Sabih Ur Rehman'
-					className='size-10 rounded-full object-cover object-[center_18%]'
+					className='pointer-photo pointer-parallax size-10 rounded-full object-cover object-[center_18%]'
+					style={portraitDepth}
 					src={siteConfig.images.profile}
 					width={600}
 					height={800}

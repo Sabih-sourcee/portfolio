@@ -6,7 +6,7 @@ export function ProjectsSection() {
 			<p className='text-olive-400 dark:text-olive-600 text-sm mb-3 uppercase font-mono'>Work</p>
 			<ul className='flex flex-col gap-3 w-full list-disc pl-5 marker:text-olive-500'>
 				{projects.map((project) => (
-					<li key={project.id} className='text-sm text-olive-800 dark:text-olive-100'>
+					<li key={project.id} className='pointer-row text-sm text-olive-800 dark:text-olive-100'>
 						{project.url ? (
 							<a
 								href={project.url}

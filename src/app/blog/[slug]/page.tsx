@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { SiteFrame } from "@/components/SiteFrame";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
 import { getPost, posts, type PostBlock } from "@/data/posts";
 import { buildMetadata } from "@/lib/metadata";
@@ -78,7 +79,8 @@ function PostBlockView({ block }: { block: PostBlock }) {
 				alt={block.alt}
 				width={block.width}
 				height={block.height}
-				className='w-full h-auto'
+				className='pointer-photo pointer-parallax w-full h-auto'
+				style={{ "--p-depth": 7 } as CSSProperties}
 			/>
 		);
 	}
@@ -105,7 +107,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 	const canonical = getCanonicalUrl(`/blog/${post.slug}/`);
 
 	return (
-		<div className='bg-olive-100 dark:bg-olive-900 min-h-screen w-full flex justify-center py-10'>
+		<SiteFrame>
 			<JsonLd
 				data={{
 					"@context": "https://schema.org",
@@ -121,7 +123,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 					inLanguage: "en",
 				}}
 			/>
-			<div className='flex flex-col gap-6 items-center w-full max-w-xl px-4 m-0'>
 				<Header activePage='blog' />
 				<article className='w-full flex flex-col gap-4 text-olive-800 dark:text-olive-100'>
 					<h1 className='font-medium text-xl'>{post.title}</h1>
@@ -138,7 +139,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 					</p>
 				</article>
 				<Footer />
-			</div>
-		</div>
+		</SiteFrame>
 	);
 }

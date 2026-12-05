@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { NotesSection } from "@/components/NotesSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { SiteFrame } from "@/components/SiteFrame";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -23,8 +24,7 @@ const SKILLS = [
 
 export default function Home() {
 	return (
-		<div className='bg-olive-100 dark:bg-olive-900 min-h-screen w-full flex justify-center py-10'>
-			<div className='flex flex-col gap-6 items-center w-full max-w-xl px-4 m-0'>
+		<SiteFrame>
 				<div className='animate-in w-full'>
 					<Header activePage='home' nameIsH1 />
 				</div>
@@ -92,7 +92,6 @@ export default function Home() {
 				<div className='animate-in animate-delay-10 w-full'>
 					<Footer />
 				</div>
-			</div>
-		</div>
+		</SiteFrame>
 	);
 }

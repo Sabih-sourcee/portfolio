@@ -146,3 +146,115 @@ body {
 		opacity: 1;
 	}
 }
+
+/*
+ * Pointer effects from the Synapse Folio template, restyled in the olive palette.
+ * --mx / --my are set in [-1, 1] by PointerEffects. Depth is pixels at full deflection.
+ * The native cursor is unchanged: nothing here sets cursor: none.
+ */
+html {
+	--mx: 0;
+	--my: 0;
+}
+
+.pointer-cell {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 0;
+	display: none;
+	width: 8.333vw;
+	height: 8.333vw;
+	pointer-events: none;
+	background: var(--color-olive-300);
+	opacity: 0;
+	transition:
+		opacity 0.2s,
+		transform 0.12s linear;
+}
+
+html.pointer-fx .pointer-cell {
+	display: block;
+}
+
+.dark .pointer-cell {
+	background: var(--color-olive-700);
+}
+
+html.pointer-fx .pointer-parallax {
+	transform: translate3d(
+		calc(var(--mx) * var(--p-depth, 0) * 1px),
+		calc(var(--my) * var(--p-depth, 0) * 1px),
+		0
+	);
+	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pointer-row {
+	position: relative;
+	isolation: isolate;
+}
+
+.pointer-row::before {
+	content: "";
+	position: absolute;
+		inset: 0 -6px;
+	z-index: -1;
+	background: var(--color-olive-200);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+	pointer-events: none;
+}
+
+.dark .pointer-row::before {
+	background: var(--color-olive-800);
+}
+
+.pointer-photo {
+	outline: 1px solid transparent;
+	outline-offset: 4px;
+}
+
+.pointer-nudge-icon {
+	transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.pointer-row:hover::before {
+		transform: scaleX(1);
+	}
+
+	.pointer-photo:hover {
+		filter: contrast(1.12) brightness(1.08);
+		outline-color: var(--color-olive-800);
+	}
+
+	.dark .pointer-photo:hover {
+		outline-color: var(--color-olive-100);
+	}
+
+	.pointer-nudge:hover .pointer-nudge-icon {
+		transform: translate(3px, -3px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.pointer-fx .pointer-cell,
+	.pointer-cell,
+	.pointer-row::before {
+		display: none;
+	}
+
+	.pointer-parallax,
+	html.pointer-fx .pointer-parallax,
+	.pointer-photo,
+	.pointer-photo:hover,
+	.pointer-nudge-icon,
+	.pointer-nudge:hover .pointer-nudge-icon {
+		transform: none;
+		filter: none;
+		outline-color: transparent;
+		transition: none;
+	}
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { SiteFrame } from "@/components/SiteFrame";
 import { siteConfig } from "@/config/site";
 import { posts } from "@/data/posts";
 import { buildMetadata } from "@/lib/metadata";
@@ -13,8 +14,7 @@ export const metadata = buildMetadata({
 
 export default function BlogPage() {
 	return (
-		<div className='bg-olive-100 dark:bg-olive-900 min-h-screen w-full flex justify-center py-10'>
-			<div className='flex flex-col gap-6 items-center w-full max-w-xl px-4 m-0'>
+		<SiteFrame>
 				<Header activePage='blog' />
 				<div className='w-full'>
 					<h1 className='text-olive-400 dark:text-olive-600 text-sm mb-3 uppercase font-mono'>Blog</h1>
@@ -23,7 +23,7 @@ export default function BlogPage() {
 							<Link
 								key={post.slug}
 								href={`/blog/${post.slug}`}
-								className='flex items-baseline justify-between gap-4 text-sm group'>
+								className='pointer-row flex items-baseline justify-between gap-4 text-sm group'>
 								<p className='font-semibold text-olive-800 dark:text-olive-100 group-hover:underline underline-offset-4'>
 									{post.title}
 								</p>
@@ -35,7 +35,6 @@ export default function BlogPage() {
 					</div>
 				</div>
 				<Footer />
-			</div>
-		</div>
+		</SiteFrame>
 	);
 }
