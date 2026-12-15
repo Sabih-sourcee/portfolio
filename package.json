@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3000",
-    "build": "next build && rm -rf dist && cp -r out dist && cp public/CNAME dist/CNAME",
+    "build": "next build && node scripts/align-post-canonicals.mjs && rm -rf dist && cp -r out dist && cp public/CNAME dist/CNAME",
     "preview": "npx --yes serve dist -l 4173",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist -t"

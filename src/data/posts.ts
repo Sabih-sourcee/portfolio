@@ -2,12 +2,22 @@
  * Blog posts. To add one, copy an existing object and replace the slug,
  * title, description, date, and blocks. Then run `npm run build`.
  * Paragraph text may include markdown links: [label](https://example.com)
+ * and bold: **phrase**.
  */
+import { getCanonicalUrl } from "@/config/site";
+
 export type PostBlock =
 	| { type: "heading"; text: string }
 	| { type: "paragraph"; text: string }
 	| { type: "list"; items: string[] }
+	| { type: "quote"; text: string }
 	| { type: "image"; src: string; alt: string; width: number; height: number };
+
+export interface FaqItem {
+	question: string;
+	/** Answer wording. May include one markdown link, rendered on the page and stripped to its label in FAQPage JSON-LD. */
+	answer: string;
+}
 
 export interface Post {
 	slug: string;
@@ -16,12 +26,261 @@ export interface Post {
 	description: string;
 	/** Optional label such as "November 2026". Leave empty if there is no date. */
 	date: string;
-	/** ISO date for BlogPosting schema. Not shown on the page. */
+	/** ISO date, or the publish-date placeholder, for BlogPosting schema. Not shown while it is a placeholder. */
 	published?: string;
+	/** BlogPosting dateModified. Not shown on the page. */
+	modified?: string;
+	/** Absolute canonical URL. Defaults to the site URL for this slug. */
+	canonical?: string;
+	/** Use `title` as the document title with no site-name suffix. */
+	exactTitle?: boolean;
+	/** Schema.org about @id. */
+	aboutId?: string;
+	/** BlogPosting mentions. A single Person, matching the post's subject. */
+	mentions?: { name: string };
+	faq?: FaqItem[];
 	blocks: PostBlock[];
 }
 
+const PUBLISH_DATE_MONTHS = [
+	"January",
+	"February",
+	"March",
+	"April",
+	"May",
+	"June",
+	"July",
+	"August",
+	"September",
+	"October",
+	"November",
+	"December",
+];
+
+/** True when `value` is a real YYYY-MM-DD, not the publish-date placeholder. */
+export function isConcretePublishDate(value: string | undefined): value is string {
+	return !!value && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+/** Visible date label. Empty while the publish date is still the placeholder. */
+export function visiblePostDate(post: Post): string {
+	if (post.date && !post.date.includes("[[PUBLISH DATE")) return post.date;
+	if (!isConcretePublishDate(post.published)) return "";
+	const [year, month, day] = post.published.split("-");
+	return `${Number(day)} ${PUBLISH_DATE_MONTHS[Number(month) - 1]} ${year}`;
+}
+
+export function postCanonical(post: Post): string {
+	return post.canonical ?? getCanonicalUrl(`/blog/${post.slug}/`);
+}
+
+/** FAQ answer as plain words. Markdown links become their label. */
+export function faqAnswerText(answer: string): string {
+	return answer.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, "$1");
+}
+
+function faqBlocks(items: FaqItem[]): PostBlock[] {
+	const blocks: PostBlock[] = [{ type: "heading", text: "FAQ" }];
+	for (const item of items) {
+		blocks.push({ type: "paragraph", text: `**${item.question}**` });
+		blocks.push({ type: "paragraph", text: item.answer });
+	}
+	return blocks;
+}
+
+/**
+ * Publish date for "How I Started Hisar Labs as a 16-Year-Old AI Engineer".
+ * Replace this single placeholder with the real date as YYYY-MM-DD.
+ * It is datePublished and dateModified. It is not shown on the page until it is a real date.
+ */
+export const HISAR_LABS_POST_PUBLISH_DATE = "[[PUBLISH DATE: YYYY-MM-DD]]";
+
+/**
+ * Publish date for "How One LinkedIn Post About Pakistan Put My Work in Front of 80,000 People".
+ * Replace this single placeholder with the real date as YYYY-MM-DD.
+ * It is datePublished and dateModified. It is not shown on the page until it is a real date.
+ */
+export const BJORN_LINKEDIN_POST_PUBLISH_DATE = "[[PUBLISH DATE: YYYY-MM-DD]]";
+
+const hisarLabsFaq: FaqItem[] = [
+	{
+		question: "Who founded Hisar Labs?",
+		answer:
+			"Hisar Labs was founded by Sabih Ur Rehman, a 16-year-old AI engineer and young founder in Karachi, Pakistan, on 8 December 2026.",
+	},
+	{
+		question: "Why is it called Hisar Labs?",
+		answer:
+			"It started as Keepveil, but mentors said the name was hard to spell, so it was renamed Hisar Labs on 9 December 2026. Hisar means fort.",
+	},
+	{
+		question: "What was the first thing Sabih built for Hisar Labs?",
+		answer:
+			"Hisar Clinical AI, a working demo for doctors built on an open clinical knowledge base, using small Gemma-family models he fine-tuned himself.",
+	},
+	{
+		question: "Where can I read the company's own story?",
+		answer:
+			"On the Hisar Labs blog: [How Hisar Labs started](https://hisarlabs.sabihrehman.tech/blog/how-hisar-labs-started).",
+	},
+];
+
+const bjornFaq: FaqItem[] = [
+	{
+		question: "Who is Sabih Ur Rehman?",
+		answer:
+			"Sabih Ur Rehman is a 16-year-old AI engineer and young founder from Karachi, Pakistan, and the founder of Hisar Labs.",
+	},
+	{
+		question: "What did Bjorn Ali Goransson say about Sabih Ur Rehman?",
+		answer:
+			"In a LinkedIn post he wrote, \"People like this are so impressive. How does Pakistan produce them? ما شاء الله\", and mentioned Sabih.",
+	},
+	{
+		question: "How many views did the post get?",
+		answer:
+			"According to Sabih, the post passed 80,000 views, his profile passed 4,000 views, and he gained more than 600 followers.",
+	},
+];
+
 export const posts: Post[] = [
+	{
+		slug: "starting-hisar-labs",
+		title: "How I Started Hisar Labs as a 16-Year-Old AI Engineer",
+		description:
+			"A 16-year-old, young AI engineer in Karachi on why I started Hisar Labs in December 2026, what the first weeks taught me, and what comes next.",
+		date: "",
+		published: HISAR_LABS_POST_PUBLISH_DATE,
+		modified: HISAR_LABS_POST_PUBLISH_DATE,
+		canonical: "https://sabihrehman.tech/blog/starting-hisar-labs",
+		exactTitle: true,
+		aboutId: "https://hisarlabs.sabihrehman.tech/#org",
+		faq: hisarLabsFaq,
+		blocks: [
+			{
+				type: "paragraph",
+				text: "I am Sabih Ur Rehman, a 16-year-old AI engineer in Karachi, Pakistan, and on 8 December 2026 I started the company that is now called Hisar Labs. This is the personal side of that story. If you want the company version, what Hisar Labs does and who it is for, read [How Hisar Labs started](https://hisarlabs.sabihrehman.tech/blog/how-hisar-labs-started) on the Hisar Labs blog.",
+			},
+			{ type: "heading", text: "Why did I start a company?" },
+			{
+				type: "paragraph",
+				text: "I did not plan to start one that week. I was at work when a colleague from customs came to our graphic designer with a customs document that needed changes. The document was an image, so nobody could just edit it. The designer said it would take time. My colleague said it could not wait. Then the designer gave the answer almost anyone would give: just use ChatGPT.",
+			},
+			{
+				type: "paragraph",
+				text: "That answer stayed with me for the rest of the day. It was fast, and it was also a customs document going to a company nobody in that room had thought about. People did not want to choose between getting work done and keeping sensitive files private. They were choosing anyway, mostly without noticing.",
+			},
+			{
+				type: "paragraph",
+				text: "Hospitals, law firms, pharma companies and manufacturers deal with the same problem, only with patient records, case files and formulas. They need AI to move faster. They cannot safely paste that data into a public chatbot, so most of them barely use AI at all. I wanted to fix that, and I happened to know how to build the thing.",
+			},
+			{ type: "heading", text: "What does a young AI engineer actually do in week one?" },
+			{
+				type: "paragraph",
+				text: "Less planning than you would expect. Within four days I was reaching out to cardiologists, and somewhere in between I built the website and set up the social accounts. None of it was polished. I decided early that rough and real beats neat and imaginary.",
+			},
+			{
+				type: "paragraph",
+				text: "The first product was Hisar Clinical AI, a demo for doctors that runs on an open clinical knowledge base with sources like NICE, WHO and AHRQ. It is a working demo, not a set of screens with buttons that do nothing. I fine-tune small Gemma-family models myself on Colab, around 7 to 8 billion parameters in 4-bit, because a model that has to run on a client's own server cannot be enormous. Then I took it to a first hospital demo meeting. Watching someone from the field use what you built teaches you more in ten minutes than a week of building alone.",
+			},
+			{ type: "heading", text: "What did I learn from the first few weeks?" },
+			{
+				type: "paragraph",
+				text: "The first lesson came from my mentors, Wajahat Karim and Waqas Ahmad. The company started as Keepveil. They told me, kindly, that nobody could spell it. On 9 December, one day after I started, I renamed it Hisar Labs. Hisar means fort, which is close to what the product does. I liked Keepveil. I like being findable more.",
+			},
+			{
+				type: "paragraph",
+				text: "The second lesson is about what to promise. It is easy to write big claims on a website when you are early. I would rather say exactly what is true: Hisar Labs runs AI on your own server, and your documents and questions are never sent to any AI company. Being honest about being early is part of the pitch, not a weakness in it.",
+			},
+			{
+				type: "paragraph",
+				text: "The third lesson is that being young matters less than having something that works. Nobody in a demo meeting asks your age once the demo answers their question.",
+			},
+			{ type: "heading", text: "What comes next for Hisar Labs?" },
+			{
+				type: "paragraph",
+				text: "Next I am building in public. The plan is demos for five kinds of organisations: a hospital, a law firm, a bank, a pharma company and a regular office. After that, the goal is the first paid pilot. I have not done one yet, and I will write about it when I do.",
+			},
+			{
+				type: "paragraph",
+				text: "If you are another young founder in Pakistan thinking about starting something, my only advice so far is to start before you feel ready. I started because of one conversation about a customs document.",
+			},
+			...faqBlocks(hisarLabsFaq),
+		],
+	},
+	{
+		slug: "bjorn-linkedin-post-pakistan",
+		title: "How One LinkedIn Post About Pakistan Put My Work in Front of 80,000 People",
+		description:
+			"How a LinkedIn post by Bjorn Ali Goransson about a 16-year-old AI engineer in Karachi reached 80k+ views and brought 600+ new followers.",
+		date: "",
+		published: BJORN_LINKEDIN_POST_PUBLISH_DATE,
+		modified: BJORN_LINKEDIN_POST_PUBLISH_DATE,
+		canonical: "https://sabihrehman.tech/blog/bjorn-linkedin-post-pakistan",
+		exactTitle: true,
+		mentions: { name: "Bjorn Ali Goransson" },
+		faq: bjornFaq,
+		blocks: [
+			{
+				type: "paragraph",
+				text: "I am Sabih Ur Rehman, a 16-year-old AI engineer in Karachi, Pakistan. A few days ago Bjorn Ali Goransson wrote a short LinkedIn post about me that got more than 80,000 views, brought me more than 600 new followers and pushed my profile past 4,000 views. This is how it happened, and what I took from it.",
+			},
+			{ type: "heading", text: "How did it start?" },
+			{
+				type: "paragraph",
+				text: "It started the most ordinary way possible. I was scrolling my LinkedIn feed, which I do more often than I should admit, and a post from Bjorn came up. He was with two friends, and he wrote that they had been discussing opportunities in Medina.",
+			},
+			{
+				type: "paragraph",
+				text: "I sent him a connection request. He accepted and greeted me, and I greeted him back. I told him that he and his friends were doing great work, and that doing something for Medina is a dream of mine too. He replied that my profile was amazing. I said thanks, closed LinkedIn, and went back to work. I assumed that was the whole story.",
+			},
+			{ type: "heading", text: "What did Bjorn post?" },
+			{
+				type: "paragraph",
+				text: "A little later, a new post showed up. Bjorn had mentioned me and written:",
+			},
+			{
+				type: "quote",
+				text: "\"People like this are so impressive. How does Pakistan produce them? ما شاء الله\"",
+			},
+			{
+				type: "paragraph",
+				text: "That was it. One line about a person he had spoken to for a few minutes. You can read it here: [Bjorn Ali Goransson's post on LinkedIn](https://www.linkedin.com/posts/bjorn-ali-goransson-%F0%9F%8D%BF-449a52238_people-like-this-are-so-impressive-how-does-activity-7537832623486881792-8116).",
+			},
+			{ type: "heading", text: "Why did the post spread so far?" },
+			{
+				type: "paragraph",
+				text: "I can only guess, because LinkedIn does not explain itself. My best guess is that the question in it, how does Pakistan produce people like this, is one that a lot of Pakistanis have feelings about. The post started landing on many people's feeds, and every time someone reacted, it reached their network too.",
+			},
+			{
+				type: "paragraph",
+				text: "By the time I checked properly, the post had more than 80,000 views. My profile had crossed 4,000 views and I had more than 600 new followers. The people looking were not only students. There were CEOs, other professionals, and a lot of like-minded builders, which is exactly the crowd a young AI engineer in Karachi wants to be in front of.",
+			},
+			{ type: "heading", text: "What did a young AI engineer learn from going viral?" },
+			{
+				type: "paragraph",
+				text: "First, being kind to strangers online costs nothing. I did not message Bjorn to get anything. I sent a request because his post was interesting, and I said something nice because I meant it.",
+			},
+			{
+				type: "paragraph",
+				text: "Second, your profile has to be ready before the attention arrives. Thousands of people clicked through from one sentence. If my profile had been empty, that would have been the end of it. Because it showed what I actually build, some of those people stayed.",
+			},
+			{
+				type: "paragraph",
+				text: "Third, attention is not the same as progress. Views are nice. What matters is what I do with the people who showed up. For me that means building in public, sharing the work I am doing on private AI with Hisar Labs, and being someone worth following after the post stops trending.",
+			},
+			{ type: "heading", text: "What comes next?" },
+			{
+				type: "paragraph",
+				text: "I am going to keep posting what I build, including the messy parts. If you found me through Bjorn's post, thank you for stopping by. You can see my work on this site, and you can read how I started my company in [How I Started Hisar Labs as a 16-Year-Old AI Engineer](https://sabihrehman.tech/blog/starting-hisar-labs).",
+			},
+			{
+				type: "paragraph",
+				text: "And to Bjorn: thank you. One line from you did more for my reach than months of me posting alone.",
+			},
+			...faqBlocks(bjornFaq),
+		],
+	},
 	{
 		slug: "techjuice-featured-smartpet",
 		title: "How I Got Featured on TechJuice",

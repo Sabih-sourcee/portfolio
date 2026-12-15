@@ -12,6 +12,7 @@ export function buildMetadata({
 	title,
 	description,
 	path,
+	canonical: canonicalOverride,
 	type = "website",
 	publishedTime,
 	image = portraitImage,
@@ -20,12 +21,14 @@ export function buildMetadata({
 	title: string;
 	description: string;
 	path: string;
+	/** Absolute canonical. When omitted, the canonical is the site URL for `path`. */
+	canonical?: string;
 	type?: "website" | "article";
 	publishedTime?: string;
 	image?: { url: string; width: number; height: number; alt: string };
 	card?: "summary" | "summary_large_image";
 }): Metadata {
-	const canonical = getCanonicalUrl(path);
+	const canonical = canonicalOverride ?? getCanonicalUrl(path);
 	const shared = {
 		title,
 		description,

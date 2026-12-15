@@ -3,6 +3,7 @@ import { Divider } from "@/components/Divider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { NotesSection } from "@/components/NotesSection";
+import { BlogLinkSection } from "@/components/BlogLinkSection";
 import { PressSection } from "@/components/PressSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { siteConfig } from "@/config/site";
@@ -60,8 +61,9 @@ export default function Home() {
 					<Divider />
 				</div>
 
-				<div className='animate-in animate-delay-5 w-full'>
+				<div className='animate-in animate-delay-5 w-full flex flex-col gap-6'>
 					<PressSection />
+					<BlogLinkSection />
 				</div>
 
 				<div className='animate-in animate-delay-6'>

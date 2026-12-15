@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { siteConfig } from "@/config/site";
-import { posts } from "@/data/posts";
+import { posts, visiblePostDate } from "@/data/posts";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
@@ -27,8 +27,10 @@ export default function BlogPage() {
 								<p className='font-semibold text-olive-800 dark:text-olive-100 group-hover:underline underline-offset-4'>
 									{post.title}
 								</p>
-								{post.date ? (
-									<p className='shrink-0 text-olive-500 dark:text-olive-400 font-mono uppercase'>{post.date}</p>
+								{visiblePostDate(post) ? (
+									<p className='shrink-0 text-olive-500 dark:text-olive-400 font-mono uppercase'>
+										{visiblePostDate(post)}
+									</p>
 								) : null}
 							</Link>
 						))}
