@@ -20,9 +20,10 @@ export const siteConfig = {
 	},
 
 	social: {
-		github: "https://github.com/sabih-source/",
-		githubProfile: "https://github.com/Sabih-sourcee",
+		github: "https://github.com/Sabih-sourcee/",
+		githubProfile: "https://github.com/Sabih-sourcee/",
 		githubCard: "https://githubfc.com/Sabih-sourcee",
+		linkedin: "https://www.linkedin.com/in/sabihrehman1/",
 	},
 
 	images: {

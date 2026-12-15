@@ -48,7 +48,7 @@ export function siteStructuredData() {
 				},
 				sameAs: [
 					"https://www.linkedin.com/in/sabihrehman1/",
-					"https://github.com/Sabih-sourcee",
+					"https://github.com/Sabih-sourcee/",
 					"https://www.techjuice.pk/sabih-ur-rehman-smartpet-ai-tutor-karachi/",
 					"https://itinsider.pk/ai-tutor-smartpet-karachi-teen/",
 					"https://tecspectrum.com/startup-profiles/16-year-old-karachi-developer-builds-ai-tutor-for-global-markets/",
