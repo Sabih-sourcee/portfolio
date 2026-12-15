@@ -90,17 +90,15 @@ function faqBlocks(items: FaqItem[]): PostBlock[] {
 
 /**
  * Publish date for "How I Started Hisar Labs as a 16-Year-Old AI Engineer".
- * Replace this single placeholder with the real date as YYYY-MM-DD.
- * It is datePublished and dateModified. It is not shown on the page until it is a real date.
+ * datePublished and dateModified. Shown on the page because other posts show a date.
  */
-export const HISAR_LABS_POST_PUBLISH_DATE = "[[PUBLISH DATE: YYYY-MM-DD]]";
+export const HISAR_LABS_POST_PUBLISH_DATE = "2026-12-15";
 
 /**
  * Publish date for "How One LinkedIn Post About Pakistan Put My Work in Front of 80,000 People".
- * Replace this single placeholder with the real date as YYYY-MM-DD.
- * It is datePublished and dateModified. It is not shown on the page until it is a real date.
+ * datePublished and dateModified. Shown on the page because other posts show a date.
  */
-export const BJORN_LINKEDIN_POST_PUBLISH_DATE = "[[PUBLISH DATE: YYYY-MM-DD]]";
+export const BJORN_LINKEDIN_POST_PUBLISH_DATE = "2026-12-15";
 
 const hisarLabsFaq: FaqItem[] = [
 	{
