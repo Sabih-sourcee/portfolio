@@ -3,6 +3,7 @@ import { Divider } from "@/components/Divider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { NotesSection } from "@/components/NotesSection";
+import { PressSection } from "@/components/PressSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/metadata";
@@ -31,8 +32,16 @@ export default function Home() {
 
 				<div className='font-normal min-w-full relative shrink-0 text-olive-800 dark:text-olive-100 text-sm/6 flex flex-col gap-4'>
 					<p className='relative animate-in animate-delay-1'>
-						I&apos;m Sabih Ur Rehman, an AI Engineer at a company in Karachi. I build interactive products
-						with LLMs, automation, and precise frontend craft.
+						I&apos;m Sabih Ur Rehman, a 16-year-old AI engineer and young founder in Karachi, Pakistan. I
+						build interactive products with LLMs and automation, and I founded{" "}
+						<a
+							href='https://hisarlabs.sabihrehman.tech/'
+							className='link'
+							target='_blank'
+							rel='noopener noreferrer'>
+							Hisar Labs
+						</a>
+						, which sets up private AI on your own servers.
 					</p>
 					<p className='animate-in animate-delay-2'>
 						I specialize in performant, pixel-perfect, and highly interactive user interfaces, blending
@@ -52,7 +61,7 @@ export default function Home() {
 				</div>
 
 				<div className='animate-in animate-delay-5 w-full'>
-					<ProjectsSection />
+					<PressSection />
 				</div>
 
 				<div className='animate-in animate-delay-6'>
@@ -60,10 +69,18 @@ export default function Home() {
 				</div>
 
 				<div className='animate-in animate-delay-7 w-full'>
+					<ProjectsSection />
+				</div>
+
+				<div className='animate-in animate-delay-8'>
+					<Divider />
+				</div>
+
+				<div className='animate-in animate-delay-9 w-full'>
 					<NotesSection />
 				</div>
 
-				<div className='animate-in animate-delay-8 w-full'>
+				<div className='animate-in animate-delay-10 w-full'>
 					<div className='flex flex-col gap-3 items-start w-full'>
 						<p className='text-olive-400 dark:text-olive-600 text-sm mb-3 uppercase font-mono'>Skills</p>
 						{SKILLS.map((group) => (
@@ -75,7 +92,7 @@ export default function Home() {
 					</div>
 				</div>
 
-				<div className='animate-in animate-delay-9'>
+				<div className='animate-in animate-delay-11'>
 					<Divider />
 				</div>
 
@@ -89,7 +106,7 @@ export default function Home() {
 					</a>
 				</p>
 
-				<div className='animate-in animate-delay-10 w-full'>
+				<div className='animate-in animate-delay-12 w-full'>
 					<Footer />
 				</div>
 			</div>

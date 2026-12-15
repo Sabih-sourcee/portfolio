@@ -6,9 +6,9 @@
 
 export const siteConfig = {
 	name: "sabihrehman.tech",
-	title: "Sabih Ur Rehman",
+	title: "Sabih Ur Rehman | 16-Year-Old AI Engineer & Young AI Founder in Karachi, Pakistan",
 	description:
-		"Sabih Rehman is Sabih Ur Rehman, an AI Engineer at a company in Karachi. He builds interactive products with LLMs, automation, and precise frontend craft.",
+		"16-year-old AI engineer and young founder from Karachi, Pakistan. Sabih Ur Rehman builds AI products, founded Hisar Labs (private AI), and was featured by TechJuice for Smartpet.",
 	url: "https://sabihrehman.tech",
 	locale: "en-US",
 

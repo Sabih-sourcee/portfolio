@@ -30,7 +30,7 @@ export function buildMetadata({
 		title,
 		description,
 		url: canonical,
-		siteName: siteConfig.title,
+		siteName: siteConfig.author.name,
 		locale: "en_US",
 		images: [image],
 	};
