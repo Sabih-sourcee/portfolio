@@ -140,6 +140,14 @@ body {
 	animation-delay: 1s;
 }
 
+.animate-delay-11 {
+	animation-delay: 1.1s;
+}
+
+.animate-delay-12 {
+	animation-delay: 1.2s;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.animate-in {
 		animation: none;
