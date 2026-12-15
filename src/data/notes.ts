@@ -38,6 +38,6 @@ export const notes: Note[] = [
 	{
 		id: "project-month",
 		date: "",
-		text: "I won Project of the Month, outperforming the cohort while serving as Team Leader of the batch.",
+		text: "I won Project of the Month for my Aptech semester-end project, outperforming the cohort while serving as Team Leader of the batch.",
 	},
 ];
