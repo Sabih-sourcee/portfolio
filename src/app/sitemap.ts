@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
-import { posts } from "@/data/posts";
+import { postCanonical, posts } from "@/data/posts";
 
 export const dynamic = "force-static";
 
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			priority: 0.8,
 		},
 		...posts.map((post) => ({
-			url: getCanonicalUrl(`/blog/${post.slug}/`),
+			url: postCanonical(post),
 			changeFrequency: "yearly" as const,
 			priority: 0.7,
 		})),
