@@ -1,41 +1,46 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/3dp5g1rb317jb.js"
-3:I[59919,["$2"],"ThemeProvider"]
-4:I[39756,["$2"],"default"]
-5:I[37457,["$2"],"default"]
-c:I[97367,["$2"],"OutletBoundary"]
-d:"$Sreact.suspense"
-10:"ViewportBoundary"
-11:I[97367,["$2"],"$10"]
-12:"MetadataBoundary"
-13:I[97367,["$2"],"$12"]
-:HL["/_next/static/chunks/1v-_d0zn-hgpj.css","style"]
-7:X
-a:X
-a:C
-b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$7"}}]]
-8:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@9","v":"$a","s":"$7"},"c":"$Qb"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1v-_d0zn-hgpj.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3dp5g1rb317jb.js","async":true}]],["$","html",null,{"lang":"en","className":"tpRTXG_variable VuyNiG_variable lOT89q_variable","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://sabihrehman.tech/#website\",\"url\":\"https://sabihrehman.tech\",\"name\":\"Sabih Ur Rehman\",\"description\":\"Sabih Rehman is Sabih Ur Rehman, an AI Engineer at a company in Karachi. He builds interactive products with LLMs, automation, and precise frontend craft.\",\"inLanguage\":\"en\",\"publisher\":{\"@id\":\"https://sabihrehman.tech/#person\"}},{\"@type\":\"Person\",\"@id\":\"https://sabihrehman.tech/#person\",\"name\":\"Sabih Ur Rehman\",\"alternateName\":\"Sabih Rehman\",\"url\":\"https://sabihrehman.tech\",\"image\":\"https://sabihrehman.tech/assets/sabih.webp\",\"jobTitle\":\"AI Engineer at a company\",\"description\":\"Sabih Rehman is Sabih Ur Rehman, an AI Engineer at a company in Karachi. He builds interactive products with LLMs, automation, and precise frontend craft.\",\"homeLocation\":{\"@type\":\"Place\",\"name\":\"Karachi\"},\"sameAs\":[\"https://github.com/sabih-source/\",\"https://github.com/Sabih-sourcee\",\"https://githubfc.com/Sabih-sourcee\"]}]}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#1f1f1a","media":"(prefers-color-scheme: dark)"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Sabih Ur Rehman"}],["$","meta","1",{"name":"description","content":"Sabih Rehman is Sabih Ur Rehman, an AI Engineer at a company in Karachi. He builds interactive products with LLMs, automation, and precise frontend craft."}],["$","link","2",{"rel":"author","href":"https://sabihrehman.tech"}],["$","meta","3",{"name":"author","content":"Sabih Ur Rehman"}],["$","meta","4",{"property":"og:title","content":"Sabih Ur Rehman"}],["$","meta","5",{"property":"og:description","content":"Sabih Rehman is Sabih Ur Rehman, an AI Engineer at a company in Karachi. He builds interactive products with LLMs, automation, and precise frontend craft."}],["$","meta","6",{"property":"og:url","content":"https://sabihrehman.tech/"}],["$","meta","7",{"property":"og:site_name","content":"Sabih Ur Rehman"}],"$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f"]}]}],null]}],"$L20"]}],"p":"$@21","v":null,"s":"$7"}},"a":"$@22","u":"$@23","b":"duxSlFoMfN3LasjBAqAJX"}
-24:I[27201,["$2"],"IconMark"]
-e:null
-14:["$","meta","8",{"property":"og:locale","content":"en_US"}]
-15:["$","meta","9",{"property":"og:image","content":"https://sabihrehman.tech/assets/sabih.webp"}]
-16:["$","meta","10",{"property":"og:image:width","content":"600"}]
-17:["$","meta","11",{"property":"og:image:height","content":"800"}]
-18:["$","meta","12",{"property":"og:image:alt","content":"Portrait of Sabih Ur Rehman"}]
-19:["$","meta","13",{"property":"og:type","content":"website"}]
-1a:["$","meta","14",{"name":"twitter:card","content":"summary"}]
-1b:["$","meta","15",{"name":"twitter:title","content":"Sabih Ur Rehman"}]
-1c:["$","meta","16",{"name":"twitter:description","content":"Sabih Rehman is Sabih Ur Rehman, an AI Engineer at a company in Karachi. He builds interactive products with LLMs, automation, and precise frontend craft."}]
-1d:["$","meta","17",{"name":"twitter:image","content":"https://sabihrehman.tech/assets/sabih.webp"}]
-1e:["$","link","18",{"rel":"icon","href":"/assets/sabih.webp"}]
-1f:["$","$L24","19",{}]
-20:["$","meta",null,{"name":"next-size-adjust","content":""}]
-7:300
-23:true
-7:C
-22:0
-9:"$undefined"
-6:"$undefined"
-21:"$undefined"
-f:"$undefined"
+3:"/_next/static/chunks/3dp5g1rb317jb.js"
+4:I[59919,["$3"],"ThemeProvider"]
+5:I[39756,["$3"],"default"]
+6:I[37457,["$3"],"default"]
+d:I[97367,["$3"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$3"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$3"],"$13"]
+:HL["/_next/static/chunks/26myqe08sd5gi.css","style"]
+2:T50e,{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sabihrehman.tech/#website","url":"https://sabihrehman.tech","name":"Sabih Ur Rehman","inLanguage":"en","publisher":{"@id":"https://sabihrehman.tech/#person"}},{"@type":"Person","@id":"https://sabihrehman.tech/#person","name":"Sabih Ur Rehman","alternateName":["Sabih Rehman"],"url":"https://sabihrehman.tech/","image":"https://sabihrehman.tech/assets/sabih.webp","jobTitle":"AI Engineer","description":"Sabih Ur Rehman is a 16-year-old AI engineer and young founder from Karachi, Pakistan. He founded Hisar Labs, which sets up private AI on your own servers.","founder":{"@type":"Organization","name":"Hisar Labs","alternateName":"HisarLabs","url":"https://hisarlabs.sabihrehman.tech/"},"homeLocation":{"@type":"Place","name":"Karachi, Pakistan"},"address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},"sameAs":["https://www.linkedin.com/in/sabihrehman1/","https://github.com/Sabih-sourcee","https://www.techjuice.pk/sabih-ur-rehman-smartpet-ai-tutor-karachi/","https://itinsider.pk/ai-tutor-smartpet-karachi-teen/","https://tecspectrum.com/startup-profiles/16-year-old-karachi-developer-builds-ai-tutor-for-global-markets/","https://pakistanbuzz.pk/karachi-teen-smartpet-ai-tutor/"]}]}8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+9:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/26myqe08sd5gi.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3dp5g1rb317jb.js","async":true}]],["$","html",null,{"lang":"en","className":"tpRTXG_variable VuyNiG_variable lOT89q_variable","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L4",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#1f1f1a","media":"(prefers-color-scheme: dark)"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Sabih Ur Rehman | 16-Year-Old AI Engineer & Young AI Founder in Karachi, Pakistan"}],["$","meta","1",{"name":"description","content":"16-year-old AI engineer and young founder from Karachi, Pakistan. Sabih Ur Rehman builds AI products, founded Hisar Labs (private AI), and was featured by TechJuice for Smartpet."}],["$","link","2",{"rel":"author","href":"https://sabihrehman.tech"}],"$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25"]}]}],null]}],"$L26"]}],"p":"$@27","v":null,"s":"$8"}},"a":"$@28","u":"$@29","b":"dM7zvPrsztI9yyjlSdNw2"}
+2a:I[27201,["$3"],"IconMark"]
+f:null
+15:["$","meta","3",{"name":"author","content":"Sabih Ur Rehman"}]
+16:["$","meta","4",{"property":"og:title","content":"Sabih Ur Rehman | 16-Year-Old AI Engineer & Young AI Founder in Karachi, Pakistan"}]
+17:["$","meta","5",{"property":"og:description","content":"16-year-old AI engineer and young founder from Karachi, Pakistan. Sabih Ur Rehman builds AI products, founded Hisar Labs (private AI), and was featured by TechJuice for Smartpet."}]
+18:["$","meta","6",{"property":"og:url","content":"https://sabihrehman.tech/"}]
+19:["$","meta","7",{"property":"og:site_name","content":"Sabih Ur Rehman"}]
+1a:["$","meta","8",{"property":"og:locale","content":"en_US"}]
+1b:["$","meta","9",{"property":"og:image","content":"https://sabihrehman.tech/assets/sabih.webp"}]
+1c:["$","meta","10",{"property":"og:image:width","content":"600"}]
+1d:["$","meta","11",{"property":"og:image:height","content":"800"}]
+1e:["$","meta","12",{"property":"og:image:alt","content":"Portrait of Sabih Ur Rehman"}]
+1f:["$","meta","13",{"property":"og:type","content":"website"}]
+20:["$","meta","14",{"name":"twitter:card","content":"summary"}]
+21:["$","meta","15",{"name":"twitter:title","content":"Sabih Ur Rehman | 16-Year-Old AI Engineer & Young AI Founder in Karachi, Pakistan"}]
+22:["$","meta","16",{"name":"twitter:description","content":"16-year-old AI engineer and young founder from Karachi, Pakistan. Sabih Ur Rehman builds AI products, founded Hisar Labs (private AI), and was featured by TechJuice for Smartpet."}]
+23:["$","meta","17",{"name":"twitter:image","content":"https://sabihrehman.tech/assets/sabih.webp"}]
+24:["$","link","18",{"rel":"icon","href":"/assets/sabih.webp"}]
+25:["$","$L2a","19",{}]
+26:["$","meta",null,{"name":"next-size-adjust","content":""}]
+8:300
+29:true
+8:C
+28:0
+a:"$undefined"
+7:"$undefined"
+27:"$undefined"
+10:"$undefined"
