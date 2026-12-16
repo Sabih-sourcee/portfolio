@@ -149,8 +149,11 @@ const bjornFaq: FaqItem[] = [
 	},
 ];
 
-/** Draft placeholder until the press coverage post is published. Not shown on the page. */
-const PRESS_COVERAGE_PUBLISH_DATE = "[[PUBLISH DATE]]";
+/**
+ * Publish date for the Smartpet press coverage post.
+ * datePublished and dateModified. Shown on the page because other posts show a date.
+ */
+export const PRESS_COVERAGE_POST_PUBLISH_DATE = "2026-12-16";
 
 const pressCoverageFaq: FaqItem[] = [
 	{
@@ -190,8 +193,8 @@ const pressCoverageJsonLd = {
 				"Sabih Ur Rehman, a 16-year-old and young AI engineer in Karachi, Pakistan, on the 8 news sites and 3 social pages that covered his AI tutor Smartpet.",
 			url: "https://sabihrehman.tech/blog/press-coverage-smartpet",
 			mainEntityOfPage: "https://sabihrehman.tech/blog/press-coverage-smartpet",
-			datePublished: PRESS_COVERAGE_PUBLISH_DATE,
-			dateModified: PRESS_COVERAGE_PUBLISH_DATE,
+			datePublished: PRESS_COVERAGE_POST_PUBLISH_DATE,
+			dateModified: PRESS_COVERAGE_POST_PUBLISH_DATE,
 			inLanguage: "en",
 			author: { "@id": "https://sabihrehman.tech/#person" },
 			publisher: { "@id": "https://sabihrehman.tech/#person" },
@@ -296,9 +299,9 @@ export const posts: Post[] = [
 		title: "Press Coverage of Sabih Ur Rehman, 16-Year-Old AI Engineer",
 		description:
 			"Sabih Ur Rehman, a 16-year-old and young AI engineer in Karachi, Pakistan, on the 8 news sites and 3 social pages that covered his AI tutor Smartpet.",
-		date: "[[PUBLISH DATE: YYYY-MM-DD]]",
-		published: PRESS_COVERAGE_PUBLISH_DATE,
-		modified: PRESS_COVERAGE_PUBLISH_DATE,
+		date: "",
+		published: PRESS_COVERAGE_POST_PUBLISH_DATE,
+		modified: PRESS_COVERAGE_POST_PUBLISH_DATE,
 		canonical: "https://sabihrehman.tech/blog/press-coverage-smartpet",
 		exactTitle: true,
 		h1: "Where Smartpet and I Have Been Featured: The Press Coverage of Sabih Ur Rehman",
