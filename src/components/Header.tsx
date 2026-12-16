@@ -46,6 +46,8 @@ export function Header({ activePage, nameIsH1 = false }: HeaderProps = {}) {
 				{nameIsH1 ? (
 					<h1 className='font-medium relative shrink-0 text-olive-800 dark:text-olive-100 text-xl text-justify'>
 						{siteConfig.author.name}
+						<br />
+						S/O Ata ur Rehman
 					</h1>
 				) : (
 					<p className='font-medium relative shrink-0 text-olive-800 dark:text-olive-100 text-xl text-justify'>
