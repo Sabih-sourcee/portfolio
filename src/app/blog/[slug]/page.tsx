@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
+import { HeadJsonLd } from "@/components/HeadJsonLd";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/config/site";
@@ -150,6 +151,42 @@ function PostBlockView({ block }: { block: PostBlock }) {
 		);
 	}
 
+	if (block.type === "table") {
+		return (
+			<div className='w-full overflow-x-auto'>
+				<table className='w-full border-collapse text-left text-sm/6'>
+					<thead>
+						<tr>
+							{block.headers.map((header) => (
+								<th
+									key={header}
+									scope='col'
+									className='border border-olive-400 dark:border-olive-600 px-2 py-1 align-top font-medium whitespace-nowrap'>
+									{header}
+								</th>
+							))}
+						</tr>
+					</thead>
+					<tbody>
+						{block.rows.map((row) => (
+							<tr key={row[row.length - 1]}>
+								{row.map((cell, index) => (
+									<td
+										key={`${index}-${cell}`}
+										className={`border border-olive-400 dark:border-olive-600 px-2 py-1 align-top ${
+											index === row.length - 1 ? "min-w-56" : "whitespace-nowrap"
+										}`}>
+										<ParagraphText text={cell} />
+									</td>
+								))}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		);
+	}
+
 	return <ParagraphText text={block.text} />;
 }
 
@@ -161,28 +198,31 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 	const image = post.blocks.find((block) => block.type === "image");
 	const canonical = postCanonical(post);
 	const shownDate = visiblePostDate(post);
+	const articleJsonLd = post.jsonLd ?? {
+		"@context": "https://schema.org",
+		"@type": "BlogPosting",
+		headline: post.title,
+		description: post.description,
+		image: image ? `${siteConfig.url}${image.src}` : `${siteConfig.url}${siteConfig.images.profile}`,
+		datePublished: post.published,
+		...(post.modified ? { dateModified: post.modified } : {}),
+		author: { "@id": personId },
+		publisher: { "@id": personId },
+		...(post.aboutId ? { about: { "@id": post.aboutId } } : {}),
+		...(post.mentions ? { mentions: { "@type": "Person", name: post.mentions.name } } : {}),
+		mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+		url: canonical,
+		inLanguage: "en",
+	};
 
 	return (
 		<div className='bg-olive-100 dark:bg-olive-900 min-h-screen w-full flex justify-center py-10'>
-			<JsonLd
-				data={{
-					"@context": "https://schema.org",
-					"@type": "BlogPosting",
-					headline: post.title,
-					description: post.description,
-					image: image ? `${siteConfig.url}${image.src}` : `${siteConfig.url}${siteConfig.images.profile}`,
-					datePublished: post.published,
-					...(post.modified ? { dateModified: post.modified } : {}),
-					author: { "@id": personId },
-					publisher: { "@id": personId },
-					...(post.aboutId ? { about: { "@id": post.aboutId } } : {}),
-					...(post.mentions ? { mentions: { "@type": "Person", name: post.mentions.name } } : {}),
-					mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-					url: canonical,
-					inLanguage: "en",
-				}}
-			/>
-			{post.faq && post.faq.length > 0 ? (
+			{post.jsonLd ? (
+				<HeadJsonLd data={post.jsonLd} id={post.slug} />
+			) : (
+				<JsonLd data={articleJsonLd} />
+			)}
+			{!post.jsonLd && post.faq && post.faq.length > 0 ? (
 				<JsonLd
 					data={{
 						"@context": "https://schema.org",
@@ -201,7 +241,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 			<div className='flex flex-col gap-6 items-center w-full max-w-xl px-4 m-0'>
 				<Header activePage='blog' />
 				<article className='w-full flex flex-col gap-4 text-olive-800 dark:text-olive-100'>
-					<h1 className='font-medium text-xl'>{post.title}</h1>
+					<h1 className='font-medium text-xl'>{post.h1 ?? post.title}</h1>
 					{shownDate ? <p className='text-sm text-olive-500 font-mono uppercase'>{shownDate}</p> : null}
 					<div className='article-body flex flex-col gap-4'>
 						{post.blocks.map((block, index) => (

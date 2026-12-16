@@ -2,7 +2,7 @@
  * Blog posts. To add one, copy an existing object and replace the slug,
  * title, description, date, and blocks. Then run `npm run build`.
  * Paragraph text may include markdown links: [label](https://example.com)
- * and bold: **phrase**.
+ * and bold: **phrase**. Cell text in a table may include those links too.
  */
 import { getCanonicalUrl } from "@/config/site";
 
@@ -11,6 +11,7 @@ export type PostBlock =
 	| { type: "paragraph"; text: string }
 	| { type: "list"; items: string[] }
 	| { type: "quote"; text: string }
+	| { type: "table"; headers: string[]; rows: string[][] }
 	| { type: "image"; src: string; alt: string; width: number; height: number };
 
 export interface FaqItem {
@@ -34,6 +35,13 @@ export interface Post {
 	canonical?: string;
 	/** Use `title` as the document title with no site-name suffix. */
 	exactTitle?: boolean;
+	/** Visible h1 when it differs from the document title. */
+	h1?: string;
+	/**
+	 * BlogPosting and FAQPage JSON-LD for this post.
+	 * When set, it is the article schema instead of the shared template scripts.
+	 */
+	jsonLd?: unknown;
 	/** Schema.org about @id. */
 	aboutId?: string;
 	/** BlogPosting mentions. A single Person, matching the post's subject. */
@@ -141,7 +149,308 @@ const bjornFaq: FaqItem[] = [
 	},
 ];
 
+/**
+ * Publish date for the Smartpet press coverage post.
+ * datePublished and dateModified. Shown on the page because other posts show a date.
+ */
+export const PRESS_COVERAGE_POST_PUBLISH_DATE = "2026-12-16";
+
+const pressCoverageFaq: FaqItem[] = [
+	{
+		question: "Who is Sabih Ur Rehman?",
+		answer:
+			"Sabih Ur Rehman is a 16-year-old AI engineer and young founder from Karachi, Pakistan, who built the voice AI tutor Smartpet and founded Hisar Labs.",
+	},
+	{
+		question: "What is Smartpet?",
+		answer:
+			"Smartpet is a web-based voice AI tutor for complete beginners that asks for your name and goal, breaks the goal into 10 simple steps, and guides you through them in your preferred language.",
+	},
+	{
+		question: "Which outlets have covered Smartpet?",
+		answer:
+			"Smartpet has been covered by 8 news sites (TechJuice, ITInsider, TecSpectrum, NewzTodays, NationPulse, ADN News, PakistanBuzz and DealBeat) and 3 social media pages (NewzTodays and Facts PK on Instagram, and SPIN IDG on LinkedIn).",
+	},
+	{
+		question: "Did Smartpet get into Y Combinator?",
+		answer:
+			"No outcome has been announced; Sabih has applied to Y Combinator with Smartpet, and an application is not an acceptance.",
+	},
+	{
+		question: "Where can I try Smartpet?",
+		answer: "You can try Smartpet at [smartpet.sabihrehman.tech](https://smartpet.sabihrehman.tech/).",
+	},
+];
+
+const pressCoverageJsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "BlogPosting",
+			"@id": "https://sabihrehman.tech/blog/press-coverage-smartpet#article",
+			headline: "Where Smartpet and I Have Been Featured: The Press Coverage of Sabih Ur Rehman",
+			description:
+				"Sabih Ur Rehman, a 16-year-old and young AI engineer in Karachi, Pakistan, on the 8 news sites and 3 social pages that covered his AI tutor Smartpet.",
+			url: "https://sabihrehman.tech/blog/press-coverage-smartpet",
+			mainEntityOfPage: "https://sabihrehman.tech/blog/press-coverage-smartpet",
+			datePublished: PRESS_COVERAGE_POST_PUBLISH_DATE,
+			dateModified: PRESS_COVERAGE_POST_PUBLISH_DATE,
+			inLanguage: "en",
+			author: { "@id": "https://sabihrehman.tech/#person" },
+			publisher: { "@id": "https://sabihrehman.tech/#person" },
+			about: [
+				{ "@id": "https://sabihrehman.tech/#person" },
+				{
+					"@type": "SoftwareApplication",
+					name: "Smartpet",
+					url: "https://smartpet.sabihrehman.tech/",
+					applicationCategory: "EducationalApplication",
+					creator: { "@id": "https://sabihrehman.tech/#person" },
+				},
+			],
+			citation: [
+				"https://www.techjuice.pk/sabih-ur-rehman-smartpet-ai-tutor-karachi/",
+				"https://itinsider.pk/ai-tutor-smartpet-karachi-teen/",
+				"https://tecspectrum.com/startup-profiles/16-year-old-karachi-developer-builds-ai-tutor-for-global-markets/",
+				"https://newztodays.com/karachi-teen-develops-ai-tutor-smartpet-applies-to-y-combinator/",
+				"https://nationpulse.uk/karachi-teenager-builds-smartpet-ai-tutor-to-break-goals-into-10-steps",
+				"https://adnnews.tv/karachi-teen-builds-ai-tutor-smartpet/",
+				"https://pakistanbuzz.pk/karachi-teen-smartpet-ai-tutor/",
+				"https://dealbeat.ink/karachi-teen-builds-smartpet-to-guide-first-time-computer-users-by-voice/",
+				"https://www.instagram.com/p/Df1omv7lfuc/",
+				"https://www.instagram.com/p/DgIH8qQp7BQ/",
+			],
+		},
+		{
+			"@type": "Person",
+			"@id": "https://sabihrehman.tech/#person",
+			name: "Sabih Ur Rehman",
+			alternateName: "Sabih Rehman",
+			url: "https://sabihrehman.tech/",
+			jobTitle: "AI Engineer",
+			description:
+				"Sabih Ur Rehman is a 16-year-old AI engineer and young founder from Karachi, Pakistan. He built Smartpet and founded Hisar Labs.",
+			homeLocation: { "@type": "Place", name: "Karachi, Pakistan" },
+			sameAs: [
+				"https://www.linkedin.com/in/sabihrehman1/",
+				"https://github.com/Sabih-sourcee",
+				"https://www.techjuice.pk/sabih-ur-rehman-smartpet-ai-tutor-karachi/",
+				"https://itinsider.pk/ai-tutor-smartpet-karachi-teen/",
+				"https://tecspectrum.com/startup-profiles/16-year-old-karachi-developer-builds-ai-tutor-for-global-markets/",
+				"https://newztodays.com/karachi-teen-develops-ai-tutor-smartpet-applies-to-y-combinator/",
+				"https://nationpulse.uk/karachi-teenager-builds-smartpet-ai-tutor-to-break-goals-into-10-steps",
+				"https://adnnews.tv/karachi-teen-builds-ai-tutor-smartpet/",
+				"https://pakistanbuzz.pk/karachi-teen-smartpet-ai-tutor/",
+				"https://dealbeat.ink/karachi-teen-builds-smartpet-to-guide-first-time-computer-users-by-voice/",
+			],
+		},
+		{
+			"@type": "FAQPage",
+			"@id": "https://sabihrehman.tech/blog/press-coverage-smartpet#faq",
+			mainEntity: [
+				{
+					"@type": "Question",
+					name: "Who is Sabih Ur Rehman?",
+					acceptedAnswer: {
+						"@type": "Answer",
+						text: "Sabih Ur Rehman is a 16-year-old AI engineer and young founder from Karachi, Pakistan, who built the voice AI tutor Smartpet and founded Hisar Labs.",
+					},
+				},
+				{
+					"@type": "Question",
+					name: "What is Smartpet?",
+					acceptedAnswer: {
+						"@type": "Answer",
+						text: "Smartpet is a web-based voice AI tutor for complete beginners that asks for your name and goal, breaks the goal into 10 simple steps, and guides you through them in your preferred language.",
+					},
+				},
+				{
+					"@type": "Question",
+					name: "Which outlets have covered Smartpet?",
+					acceptedAnswer: {
+						"@type": "Answer",
+						text: "Smartpet has been covered by 8 news sites (TechJuice, ITInsider, TecSpectrum, NewzTodays, NationPulse, ADN News, PakistanBuzz and DealBeat) and 3 social media pages (NewzTodays and Facts PK on Instagram, and SPIN IDG on LinkedIn).",
+					},
+				},
+				{
+					"@type": "Question",
+					name: "Did Smartpet get into Y Combinator?",
+					acceptedAnswer: {
+						"@type": "Answer",
+						text: "No outcome has been announced; Sabih has applied to Y Combinator with Smartpet, and an application is not an acceptance.",
+					},
+				},
+				{
+					"@type": "Question",
+					name: "Where can I try Smartpet?",
+					acceptedAnswer: {
+						"@type": "Answer",
+						text: "You can try Smartpet at https://smartpet.sabihrehman.tech/.",
+					},
+				},
+			],
+		},
+	],
+};
+
 export const posts: Post[] = [
+	{
+		slug: "press-coverage-smartpet",
+		title: "Press Coverage of Sabih Ur Rehman, 16-Year-Old AI Engineer",
+		description:
+			"Sabih Ur Rehman, a 16-year-old and young AI engineer in Karachi, Pakistan, on the 8 news sites and 3 social pages that covered his AI tutor Smartpet.",
+		date: "",
+		published: PRESS_COVERAGE_POST_PUBLISH_DATE,
+		modified: PRESS_COVERAGE_POST_PUBLISH_DATE,
+		canonical: "https://sabihrehman.tech/blog/press-coverage-smartpet",
+		exactTitle: true,
+		h1: "Where Smartpet and I Have Been Featured: The Press Coverage of Sabih Ur Rehman",
+		jsonLd: pressCoverageJsonLd,
+		faq: pressCoverageFaq,
+		blocks: [
+			{
+				type: "paragraph",
+				text: "I am Sabih Ur Rehman (also written Sabih Rehman), a 16-year-old AI engineer and young founder in Karachi, Pakistan, and I built Smartpet, a voice AI tutor that helps complete beginners learn to use a computer by breaking their goal into 10 simple steps. Since 17 November 2026, Smartpet and I have been covered by 8 news sites and 3 social media pages.",
+			},
+			{
+				type: "paragraph",
+				text: "This page lists all of that coverage in one place, with links, so you can read the original stories yourself.",
+			},
+			{ type: "heading", text: "Which outlets have covered Sabih Ur Rehman and Smartpet?" },
+			{
+				type: "table",
+				headers: ["Outlet", "Type", "Date", "Headline or post"],
+				rows: [
+					[
+						"TechJuice",
+						"News",
+						"17 Nov 2026",
+						"[Karachi Teen Builds AI Tutor Smartpet, Applies to Y Combinator](https://www.techjuice.pk/sabih-ur-rehman-smartpet-ai-tutor-karachi/)",
+					],
+					[
+						"ITInsider",
+						"News",
+						"17 Nov 2026",
+						"[AI Tutor Smartpet: Karachi Teen, 16, Builds Voice Guide](https://itinsider.pk/ai-tutor-smartpet-karachi-teen/)",
+					],
+					[
+						"TecSpectrum",
+						"News",
+						"17 Nov 2026",
+						"[16-Year-Old Karachi Developer Builds AI Tutor for Global Markets](https://tecspectrum.com/startup-profiles/16-year-old-karachi-developer-builds-ai-tutor-for-global-markets/)",
+					],
+					[
+						"NewzTodays",
+						"News",
+						"17 Nov 2026",
+						"[Karachi Teen Develops AI Tutor Smartpet, Applies to Y Combinator](https://newztodays.com/karachi-teen-develops-ai-tutor-smartpet-applies-to-y-combinator/)",
+					],
+					[
+						"NationPulse",
+						"News",
+						"17 Nov 2026",
+						"[Karachi Teenager Builds Smartpet AI Tutor to Break Goals Into 10 Steps](https://nationpulse.uk/karachi-teenager-builds-smartpet-ai-tutor-to-break-goals-into-10-steps)",
+					],
+					[
+						"ADN News",
+						"News (Urdu)",
+						"17 Nov 2026",
+						"[مصنوعی ذہانت کا ٹیوٹر: کراچی کے 16 سالہ نوجوان کا حیران کن کارنامہ](https://adnnews.tv/karachi-teen-builds-ai-tutor-smartpet/)",
+					],
+					[
+						"NewzTodays",
+						"Instagram",
+						"17 Nov 2026",
+						"[NewzTodays on Instagram](https://www.instagram.com/p/Df1omv7lfuc/)",
+					],
+					[
+						"PakistanBuzz",
+						"News",
+						"19 Nov 2026",
+						"[Smartpet AI Tutor: Karachi Teen, 16, Builds AI Teacher](https://pakistanbuzz.pk/karachi-teen-smartpet-ai-tutor/)",
+					],
+					[
+						"Facts PK",
+						"Instagram",
+						"24 Nov 2026",
+						"[Facts PK on Instagram](https://www.instagram.com/p/DgIH8qQp7BQ/)",
+					],
+					[
+						"DealBeat",
+						"News",
+						"10 Dec 2026",
+						"[Karachi Teen Builds Smartpet To Guide First-Time Computer Users By Voice](https://dealbeat.ink/karachi-teen-builds-smartpet-to-guide-first-time-computer-users-by-voice/)",
+					],
+					[
+						"SPIN IDG",
+						"LinkedIn",
+						"Dec 2026",
+						"[Post sharing the DealBeat article](https://www.linkedin.com/posts/artificialintelligence-edtech-smartpet-share-7537165505460170752-qsa_/)",
+					],
+				],
+			},
+			{ type: "heading", text: "How did the coverage start?" },
+			{
+				type: "paragraph",
+				text: "It started with TechJuice. Abdul Wasay, Senior Content Manager at TechJuice, messaged me on LinkedIn on 11 November, and the article went live on 17 November. I wrote the full story of those six days in [How I Got Featured on TechJuice](https://sabihrehman.tech/blog/techjuice-featured-smartpet), so I will not repeat it here.",
+			},
+			{
+				type: "paragraph",
+				text: "On the same day, ITInsider, TecSpectrum, NewzTodays, NationPulse and ADN News published their own stories. PakistanBuzz followed on 19 November, and DealBeat published a longer piece on 10 December. Several of them, including ITInsider, TecSpectrum, PakistanBuzz and DealBeat, credit or quote the TechJuice report.",
+			},
+			{
+				type: "paragraph",
+				text: "On social media, NewzTodays posted about Smartpet on Instagram on 17 November, and Facts PK posted on 24 November. SPIN IDG, the publisher behind DealBeat, shared the DealBeat article on LinkedIn in December.",
+			},
+			{ type: "heading", text: "What did the coverage say about Smartpet?" },
+			{
+				type: "paragraph",
+				text: "The stories mostly agree on what Smartpet does. It is a website, and it talks. It asks for your name and what you want to learn, breaks that goal into 10 simple steps, and guides you through them by voice in the language you choose. TechJuice quoted me on the problem it tries to solve:",
+			},
+			{
+				type: "quote",
+				text: "\"Everyone knows the end goal but no one knows where to start and what will be the process\"",
+			},
+			{
+				type: "paragraph",
+				text: "([TechJuice](https://www.techjuice.pk/sabih-ur-rehman-smartpet-ai-tutor-karachi/))",
+			},
+			{
+				type: "paragraph",
+				text: "They also covered the plan for version 2, a robot that would watch students through a camera while they learn hardware like wiring and robotics. That version depends on a hardware grant, so it is a plan, not a product.",
+			},
+			{
+				type: "paragraph",
+				text: "ITInsider called Smartpet an early project:",
+			},
+			{
+				type: "quote",
+				text: "\"For now, Smartpet is an early, working example of a young Pakistani developer building with AI rather than just using it.\"",
+			},
+			{
+				type: "paragraph",
+				text: "([ITInsider](https://itinsider.pk/ai-tutor-smartpet-karachi-teen/))",
+			},
+			{ type: "heading", text: "What did the coverage get right, and what has changed since?" },
+			{
+				type: "paragraph",
+				text: "Two things were handled carefully. First, Y Combinator. I have applied with Smartpet, and that is all. No outcome has been announced. ITInsider wrote that \"An application is not an acceptance\", and DealBeat noted there is \"no announced acceptance or financing\". Second, my earlier results. ITInsider pointed out that my hackathon rankings and awards are self-reported, which is true, so I keep describing them the same way here.",
+			},
+			{
+				type: "paragraph",
+				text: "A lot has happened since November. On 8 December 2026 I started my company, Hisar Labs, which sets up private AI that runs on your own server. I wrote about that in [How I Started Hisar Labs as a 16-Year-Old AI Engineer](https://sabihrehman.tech/blog/starting-hisar-labs). Smartpet is still the project that got me into the news, and you can try it at [smartpet.sabihrehman.tech](https://smartpet.sabihrehman.tech/).",
+			},
+			{
+				type: "paragraph",
+				text: "Most of the headlines call me a teen or a 16-year-old. Both are true for now. I am also a young AI engineer in Karachi who is just getting started, and I would rather be known for what I build than for my age.",
+			},
+			{
+				type: "paragraph",
+				text: "Thank you to every writer and page that covered Smartpet. It meant a lot.",
+			},
+			...faqBlocks(pressCoverageFaq),
+		],
+	},
 	{
 		slug: "starting-hisar-labs",
 		title: "How I Started Hisar Labs as a 16-Year-Old AI Engineer",
