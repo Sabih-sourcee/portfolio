@@ -45,15 +45,19 @@ export default function Home() {
 						, which sets up private AI on your own servers.
 					</p>
 					<p className='animate-in animate-delay-2'>
-						I specialize in performant, pixel-perfect, and highly interactive user interfaces, blending
-						cutting-edge web technologies with creative design intuition to engineer scalable digital
-						experiences.
+						I build LLM apps, RAG chatbots, AI agents and CRM and WhatsApp automation, and full-stack web
+						apps with React and Next.js. With Hisar Labs I{" "}
+						<Link href='/blog/starting-hisar-labs/' className='link'>
+							fine-tune small Gemma-family models
+						</Link>{" "}
+						for private AI that runs on your own server.
 					</p>
 					<p className='animate-in animate-delay-3'>
-						<Link href='/contact' className='link'>
-							Open to opportunities.
-						</Link>{" "}
-						AI Engineer at a company.
+						Available for freelance and contract projects, and full-time AI engineering roles. Karachi and
+						remote.{" "}
+						<Link href='/hire/' className='link'>
+							Hire me
+						</Link>
 					</p>
 				</div>
 
@@ -97,16 +101,6 @@ export default function Home() {
 				<div className='animate-in animate-delay-11'>
 					<Divider />
 				</div>
-
-				<p className='w-full text-sm'>
-					<a
-						href={siteConfig.social.githubCard}
-						className='link'
-						target='_blank'
-						rel='noopener noreferrer'>
-						View card
-					</a>
-				</p>
 
 				<div className='animate-in animate-delay-12 w-full'>
 					<Footer />

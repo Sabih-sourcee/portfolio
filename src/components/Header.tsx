@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface HeaderProps {
-	activePage?: "home" | "work" | "notes" | "blog" | "contact";
+	activePage?: "home" | "work" | "notes" | "blog" | "hire" | "contact";
 	/** The name is the page h1 only on the homepage. Other pages supply their own h1. */
 	nameIsH1?: boolean;
 }
@@ -14,6 +14,7 @@ export function Header({ activePage, nameIsH1 = false }: HeaderProps = {}) {
 		{ to: "/#work", label: "Work", key: "work" },
 		{ to: "/#notes", label: "Notes", key: "notes" },
 		{ to: "/blog", label: "Blog", key: "blog" },
+		{ to: "/hire/", label: "Hire", key: "hire" },
 		{ to: "/contact", label: "Contact", key: "contact" },
 	] as const;
 

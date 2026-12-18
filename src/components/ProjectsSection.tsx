@@ -19,6 +19,19 @@ export function ProjectsSection() {
 							<span className='font-semibold'>{project.name}</span>
 						)}
 						<span className='text-olive-500 dark:text-olive-100'> / {project.description}</span>
+						{project.links?.map((link) => (
+							<span key={link.url}>
+								{" ("}
+								<a
+									href={link.url}
+									target='_blank'
+									rel='noopener noreferrer'
+									className='font-semibold hover:underline underline-offset-4'>
+									{link.label}
+								</a>
+								)
+							</span>
+						))}
 					</li>
 				))}
 			</ul>
