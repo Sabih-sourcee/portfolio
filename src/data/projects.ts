@@ -1,11 +1,25 @@
+export interface ProjectLink {
+	label: string;
+	url: string;
+}
+
 export interface Project {
 	id: string;
 	name: string;
 	description: string;
 	url?: string;
+	links?: ProjectLink[];
 }
 
 export const projects: Project[] = [
+	{
+		id: "smartpet",
+		name: "Smartpet",
+		description:
+			"Voice-guided AI tutor that breaks a learning goal into 10 simple steps. Covered by TechJuice, ITInsider, TecSpectrum and PakistanBuzz. The robot version, with ESP32-S3 firmware and a KiCad PCB design, is in development.",
+		url: "https://smartpet.sabihrehman.tech/",
+		links: [{ label: "hardware files", url: "https://github.com/Sabih-sourcee/smart-pet" }],
+	},
 	{
 		id: "interior-ai",
 		name: "Interior AI",

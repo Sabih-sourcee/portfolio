@@ -7,7 +7,8 @@ import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
 	title: `Blog | ${siteConfig.author.name}`,
-	description: "Writing by Sabih Ur Rehman, an AI Engineer at a company in Karachi.",
+	description:
+		"Writing by Sabih Ur Rehman, a 16-year-old AI engineer and young AI engineer in Karachi, Pakistan.",
 	path: "/blog/",
 });
 
