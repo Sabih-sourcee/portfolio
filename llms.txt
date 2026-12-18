@@ -1,20 +1,27 @@
 # Sabih Ur Rehman
 
-> Sabih Rehman is Sabih Ur Rehman, an AI Engineer at a company in Karachi. He builds interactive products with LLMs, automation, and precise frontend craft.
+> Sabih Ur Rehman is a 16-year-old AI engineer and young AI engineer and founder in Karachi, Pakistan, and the founder of Hisar Labs. He is available for freelance and contract projects and for full-time AI engineering roles, in Karachi and remotely.
 
 ## Who is Sabih Rehman?
 
-Sabih Rehman is Sabih Ur Rehman, an AI Engineer at a company in Karachi. He builds interactive products with LLMs, automation, and precise frontend craft.
+Sabih Rehman is Sabih Ur Rehman, a 16-year-old AI engineer and young AI engineer in Karachi, Pakistan. He builds LLM apps, RAG chatbots, AI agents and automation, and founded Hisar Labs, which sets up private AI on your own server.
+
+## Availability
+
+Available for freelance and contract projects, and for full-time AI engineering roles. Karachi and remote.
 
 ## Pages
 
-- [Home](https://sabihrehman.tech/): Portfolio of Sabih Ur Rehman, an AI Engineer at a company in Karachi.
+- [Home](https://sabihrehman.tech/): Portfolio of Sabih Ur Rehman, a 16-year-old AI engineer and young AI engineer in Karachi, Pakistan.
+- [Hire](https://sabihrehman.tech/hire/): Hire Sabih Ur Rehman for freelance and contract projects or full-time AI engineering. Karachi and remote.
 - [Blog](https://sabihrehman.tech/blog/): Writing by Sabih Ur Rehman.
+- [How I Started Hisar Labs as a 16-Year-Old AI Engineer](https://sabihrehman.tech/blog/starting-hisar-labs/): Why I started Hisar Labs, and the small Gemma-family models I fine-tune for private AI.
+- [Press Coverage of Sabih Ur Rehman, 16-Year-Old AI Engineer](https://sabihrehman.tech/blog/press-coverage-smartpet/): News sites and social pages that covered Smartpet.
 - [How I Placed in the Top 750 of 10,000+ in My First Hackathon](https://sabihrehman.tech/blog/first-hackathon-top-750/): At 15, with a new job and too much free time, I entered AI Seekho 2026 on a whim. Here's how Interior-AI got me into the top 750.
-- [Contact](https://sabihrehman.tech/contact/): Open to opportunities. AI Engineer at a company.
+- [Contact](https://sabihrehman.tech/contact/): Contact form for freelance, contract and full-time AI engineering enquiries.
 
 ## Profiles
 
-- [GitHub](https://github.com/sabih-source/)
-- [GitHub profile](https://github.com/Sabih-sourcee)
-- [GitHub card](https://githubfc.com/Sabih-sourcee)
+- [GitHub](https://github.com/Sabih-sourcee)
+- [LinkedIn](https://www.linkedin.com/in/sabihrehman1/)
+- [Hisar Labs](https://hisarlabs.sabihrehman.tech/)
