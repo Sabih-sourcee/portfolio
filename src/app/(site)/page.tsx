@@ -36,7 +36,7 @@ export default function Home() {
 						I&apos;m Sabih Ur Rehman, a 16-year-old AI engineer and young founder in Karachi, Pakistan. I
 						build interactive products with LLMs and automation, and I founded{" "}
 						<a
-							href='https://hisarlabs.sabihrehman.tech/'
+							href='https://hisarlabs.com/'
 							className='link'
 							target='_blank'
 							rel='noopener noreferrer'>

@@ -127,7 +127,7 @@ const hisarLabsFaq: FaqItem[] = [
 	{
 		question: "Where can I read the company's own story?",
 		answer:
-			"On the Hisar Labs blog: [How Hisar Labs started](https://hisarlabs.sabihrehman.tech/blog/how-hisar-labs-started).",
+			"On the Hisar Labs blog: [How Hisar Labs started](https://hisarlabs.com/).",
 	},
 ];
 
@@ -461,12 +461,12 @@ export const posts: Post[] = [
 		modified: HISAR_LABS_POST_PUBLISH_DATE,
 		canonical: "https://sabihrehman.tech/blog/starting-hisar-labs",
 		exactTitle: true,
-		aboutId: "https://hisarlabs.sabihrehman.tech/#org",
+		aboutId: "https://hisarlabs.com/#org",
 		faq: hisarLabsFaq,
 		blocks: [
 			{
 				type: "paragraph",
-				text: "I am Sabih Ur Rehman, a 16-year-old AI engineer in Karachi, Pakistan, and on 8 December 2026 I started the company that is now called Hisar Labs. This is the personal side of that story. If you want the company version, what Hisar Labs does and who it is for, read [How Hisar Labs started](https://hisarlabs.sabihrehman.tech/blog/how-hisar-labs-started) on the Hisar Labs blog.",
+				text: "I am Sabih Ur Rehman, a 16-year-old AI engineer in Karachi, Pakistan, and on 8 December 2026 I started the company that is now called Hisar Labs. This is the personal side of that story. If you want the company version, what Hisar Labs does and who it is for, read [How Hisar Labs started](https://hisarlabs.com/) on the Hisar Labs blog.",
 			},
 			{ type: "heading", text: "Why did I start a company?" },
 			{
