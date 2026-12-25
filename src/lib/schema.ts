@@ -76,7 +76,7 @@ export function personNode() {
 			"@type": "Organization",
 			name: "Hisar Labs",
 			alternateName: "HisarLabs",
-			url: "https://hisarlabs.sabihrehman.tech/",
+			url: "https://hisarlabs.com/",
 		},
 		homeLocation: {
 			"@type": "Place",

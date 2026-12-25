@@ -141,7 +141,7 @@ export default function HirePage() {
 							Hisar Labs: private AI for organisations. The first product, Hisar Clinical AI, is a working
 							demo for doctors built on small Gemma-family models I fine-tuned.{" "}
 							<a
-								href='https://hisarlabs.sabihrehman.tech/'
+								href='https://hisarlabs.com/'
 								className='link'
 								target='_blank'
 								rel='noopener noreferrer'>
