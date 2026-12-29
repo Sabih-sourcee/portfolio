@@ -3,8 +3,8 @@ import { getCanonicalUrl, siteConfig } from "@/config/site";
 
 export const portraitImage = {
 	url: siteConfig.images.profile,
-	width: 600,
-	height: 800,
+	width: 1024,
+	height: 1024,
 	alt: "Portrait of Sabih Ur Rehman",
 };
 
