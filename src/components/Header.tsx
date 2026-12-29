@@ -33,10 +33,10 @@ export function Header({ activePage, nameIsH1 = false }: HeaderProps = {}) {
 				aria-label='Go to home'>
 				<img
 					alt='Portrait of Sabih Ur Rehman'
-					className='size-10 rounded-full object-cover object-[center_18%]'
+					className='size-10 rounded-full object-cover object-center'
 					src={siteConfig.images.profile}
-					width={600}
-					height={800}
+					width={1024}
+					height={1024}
 				/>
 			</Link>
 
